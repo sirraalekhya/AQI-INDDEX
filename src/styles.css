@@ -212,3 +212,8 @@
 @utility animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
 @utility animate-spin-slow { animation: spin-slow 40s linear infinite; }
 @utility animate-pulse-ring { animation: pulse-ring 2.4s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+/* Ensure severity color utility variants are always generated,
+   even when class names are composed dynamically at runtime. */
+@source inline("{,hover:}{bg,text,ring,border,fill,stroke}-aq-{good,moderate,unhealthy,hazardous}");
+@source inline("{,hover:}{bg,ring,border}-aq-{good,moderate,unhealthy,hazardous}/{10,15,20,25,30,40}");
