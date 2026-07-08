@@ -1,0 +1,32 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    container_name: airguard-api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/airguard
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: change-me
+      CORS_ORIGINS: http://localhost:3000
+    depends_on:
+      - db
+      - redis
+
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: airguard-db
+    environment:
+      POSTGRES_DB: airguard
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    container_name: airguard-redis
+    ports:
+      - "6379:6379"
